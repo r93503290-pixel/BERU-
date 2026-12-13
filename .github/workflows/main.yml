@@ -39,6 +39,7 @@ jobs:
 
       - name: Add Android platform if missing and sync Capacitor
         run: |
+          npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
           if [ ! -d "android" ]; then
             npx cap add android
           fi
