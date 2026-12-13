@@ -51,13 +51,15 @@ jobs:
             "webDir": "$WEB_DIR"
           }
           EOF
-          if [ ! -d "android" ]; then
+          if [ ! -f "android/gradlew" ]; then
+            rm -rf android
             npx cap add android
           fi
           npx cap sync android
 
       - name: Build Debug APK
         run: |
+          ls -la android
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -67,4 +69,5 @@ jobs:
         with:
           name: beru-ai-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
 
