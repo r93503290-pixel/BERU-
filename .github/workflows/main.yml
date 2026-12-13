@@ -37,9 +37,20 @@ jobs:
           npm install --no-save --legacy-peer-deps react-is
           npm run build
 
-      - name: Add Android platform if missing and sync Capacitor
+      - name: Configure Capacitor and sync Android
         run: |
           npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
+          WEB_DIR="dist"
+          if [ ! -d "$WEB_DIR" ] && [ -d "build" ]; then
+            WEB_DIR="build"
+          fi
+          cat <<EOF > capacitor.config.json
+          {
+            "appId": "com.beru.ai",
+            "appName": "Beru AI",
+            "webDir": "$WEB_DIR"
+          }
+          EOF
           if [ ! -d "android" ]; then
             npx cap add android
           fi
@@ -56,3 +67,4 @@ jobs:
         with:
           name: beru-ai-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
