@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#0B0D12" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Beru AI — Multi-Provider Studio</title>
+    <meta name="description" content="Encrypted multi-provider AI workspace with streaming chat, tool-using agent, voice studio, code studio, deep research, translation, image studio, and scheduled automations." />
+    <meta property="og:title" content="Beru AI — Multi-Provider Studio" />
+    <meta property="og:description" content="Encrypted multi-provider AI workspace with streaming chat, tool-using agent, voice studio, code studio, deep research, translation, image studio, and scheduled automations." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/beru-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icons/beru-192.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+      (function () {
+        if (typeof caches !== 'undefined') {
+          caches.keys().then(function (keys) {
+            if (keys.indexOf('beru-ai-shell-v1') !== -1) {
+              caches.delete('beru-ai-shell-v1').then(function () {
+                if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+                  navigator.serviceWorker.getRegistration('/sw.js').then(function (reg) {
+                    if (reg) reg.update().catch(function () {});
+                  }).catch(function () {});
+                }
+                try {
+                  if (!sessionStorage.getItem('beru_sw_v2_reloaded')) {
+                    sessionStorage.setItem('beru_sw_v2_reloaded', '1');
+                    window.location.reload();
+                  }
+                } catch (e) {}
+              });
+            }
+          }).catch(function () {});
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#0B0D12] dark:text-slate-100 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

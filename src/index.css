@@ -1,0 +1,507 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  :root[data-accent="violet"] {
+    --font-display: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+    --font-sans: 'DM Sans', 'Hind Siliguri', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --beru-accent-rgb: 139, 92, 246;
+    --color-indigo-50: #f5f3ff;
+    --color-indigo-100: #ede9fe;
+    --color-indigo-200: #ddd6fe;
+    --color-indigo-300: #c4b5fd;
+    --color-indigo-400: #a78bfa;
+    --color-indigo-500: #8b5cf6;
+    --color-indigo-600: #7c3aed;
+    --color-indigo-700: #6d28d9;
+    --color-indigo-800: #5b21b6;
+    --color-indigo-900: #4c1d95;
+    --color-indigo-950: #2e1065;
+    --color-violet-50: #f5f3ff;
+    --color-violet-100: #ede9fe;
+    --color-violet-200: #ddd6fe;
+    --color-violet-300: #c4b5fd;
+    --color-violet-400: #a78bfa;
+    --color-violet-500: #8b5cf6;
+    --color-violet-600: #7c3aed;
+    --color-violet-700: #6d28d9;
+    --color-violet-800: #5b21b6;
+    --color-violet-900: #4c1d95;
+    --color-violet-950: #2e1065;
+  }
+
+  :root[data-accent="emerald"] {
+    --beru-accent-rgb: 16, 185, 129;
+    --color-indigo-50: #ecfdf5;
+    --color-indigo-100: #d1fae5;
+    --color-indigo-200: #a7f3d0;
+    --color-indigo-300: #6ee7b7;
+    --color-indigo-400: #34d399;
+    --color-indigo-500: #10b981;
+    --color-indigo-600: #047857;
+    --color-indigo-700: #065f46;
+    --color-indigo-800: #064e3b;
+    --color-indigo-900: #064e3b;
+    --color-indigo-950: #022c22;
+    --color-violet-50: #ecfdf5;
+    --color-violet-100: #d1fae5;
+    --color-violet-200: #a7f3d0;
+    --color-violet-300: #6ee7b7;
+    --color-violet-400: #34d399;
+    --color-violet-500: #10b981;
+    --color-violet-600: #047857;
+    --color-violet-700: #065f46;
+    --color-violet-800: #064e3b;
+    --color-violet-900: #064e3b;
+    --color-violet-950: #022c22;
+  }
+
+  :root[data-accent="blue"] {
+    --beru-accent-rgb: 59, 130, 246;
+    --color-indigo-50: #eff6ff;
+    --color-indigo-100: #dbeafe;
+    --color-indigo-200: #bfdbfe;
+    --color-indigo-300: #93c5fd;
+    --color-indigo-400: #60a5fa;
+    --color-indigo-500: #3b82f6;
+    --color-indigo-600: #2563eb;
+    --color-indigo-700: #1d4ed8;
+    --color-indigo-800: #1e40af;
+    --color-indigo-900: #1e3a8a;
+    --color-indigo-950: #172554;
+    --color-violet-50: #eff6ff;
+    --color-violet-100: #dbeafe;
+    --color-violet-200: #bfdbfe;
+    --color-violet-300: #93c5fd;
+    --color-violet-400: #60a5fa;
+    --color-violet-500: #3b82f6;
+    --color-violet-600: #2563eb;
+    --color-violet-700: #1d4ed8;
+    --color-violet-800: #1e40af;
+    --color-violet-900: #1e3a8a;
+    --color-violet-950: #172554;
+  }
+
+  :root[data-accent="amber"] {
+    --beru-accent-rgb: 245, 158, 11;
+    --color-indigo-50: #fffbeb;
+    --color-indigo-100: #fef3c7;
+    --color-indigo-200: #fde68a;
+    --color-indigo-300: #fcd34d;
+    --color-indigo-400: #fbbf24;
+    --color-indigo-500: #f59e0b;
+    --color-indigo-600: #b45309;
+    --color-indigo-700: #92400e;
+    --color-indigo-800: #78350f;
+    --color-indigo-900: #78350f;
+    --color-indigo-950: #451a03;
+    --color-violet-50: #fffbeb;
+    --color-violet-100: #fef3c7;
+    --color-violet-200: #fde68a;
+    --color-violet-300: #fcd34d;
+    --color-violet-400: #fbbf24;
+    --color-violet-500: #f59e0b;
+    --color-violet-600: #b45309;
+    --color-violet-700: #92400e;
+    --color-violet-800: #78350f;
+    --color-violet-900: #78350f;
+    --color-violet-950: #451a03;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100%;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Thinking / progress animations (accent palette) ---- */
+@keyframes beru-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes beru-sparkle-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(90deg) scale(1.14); }
+  100% { transform: rotate(180deg) scale(1); }
+}
+@keyframes beru-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.85; }
+}
+@keyframes beru-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(330%); }
+}
+@keyframes beru-dot-wave {
+  0%, 60%, 100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.3;
+    box-shadow: 0 0 0 rgba(var(--beru-accent-rgb), 0);
+  }
+  30% {
+    transform: translateY(-5px) scale(1.25);
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(var(--beru-accent-rgb), 0.6);
+  }
+}
+.beru-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--color-indigo-600) 0%,
+    var(--color-indigo-400) 25%,
+    var(--color-indigo-200) 50%,
+    var(--color-indigo-400) 75%,
+    var(--color-indigo-600) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: beru-shimmer 2.4s linear infinite;
+}
+
+
+/* Mobile browser chrome, notches, viewport units and touch resilience. */
+html, body, #root {
+  width: 100%;
+  max-width: 100vw;
+  min-width: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.beru-app-shell {
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.beru-app-shell > aside {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  touch-action: pan-y;
+}
+.beru-app-shell > main,
+.beru-app-shell main {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+textarea, input, select, button {
+  touch-action: manipulation;
+}
+@supports (height: 100dvh) {
+  .beru-app-shell {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+}
+@media (max-width: 767px) {
+  .beru-app-shell {
+    width: 100vw;
+    overflow: clip;
+  }
+  .beru-app-shell textarea {
+    scroll-margin-bottom: 1rem;
+  }
+}
+
+
+/* Wings of Freedom dark-aura emblem: sharp high-contrast outlines with continuous living pulse. */
+.wof-emblem {
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+.wof-emblem:hover {
+  transform: scale(1.03);
+}
+.wof-emblem__crest {
+  animation: wof-crest-pulse 4.2s ease-in-out infinite;
+}
+@keyframes wof-crest-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.08));
+  }
+  50% {
+    filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.68)) drop-shadow(0 0 22px rgba(226, 232, 240, 0.28));
+  }
+}
+.wof-emblem__svg {
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.22));
+}
+.wof-emblem__outline-pulse {
+  transform-origin: 50% 50%;
+  animation: wof-outline-pulse 4.2s ease-in-out infinite;
+}
+@keyframes wof-outline-pulse {
+  0%, 100% {
+    opacity: 0.24;
+    transform: scale(0.992);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.012);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wof-emblem__crest {
+    animation: none !important;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.28));
+  }
+  .wof-emblem__outline-pulse {
+    animation: none !important;
+    opacity: 0.35;
+  }
+}
+
+.beru-aura {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.beru-aura::before,
+.beru-aura::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.beru-aura::before {
+  top: -12%;
+  left: -18%;
+  width: 92%;
+  height: 112%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--beru-accent-rgb), 0.72),
+    rgba(var(--beru-accent-rgb), 0.36) 46%,
+    transparent 76%
+  );
+  filter: blur(22px);
+  opacity: 0.78;
+  transform-origin: center;
+  animation: aura-flow 4.4s ease-in-out infinite alternate;
+}
+
+.beru-aura::after {
+  bottom: -14%;
+  right: -20%;
+  width: 88%;
+  height: 108%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(249, 115, 22, 0.62),
+    rgba(234, 88, 12, 0.28) 45%,
+    transparent 75%
+  );
+  filter: blur(24px);
+  opacity: 0.72;
+  transform-origin: center;
+  animation: aura-ember-flow 5.2s ease-in-out infinite alternate;
+}
+
+.beru-logo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: none;
+}
+
+@keyframes aura-flow {
+  0% {
+    transform: scale(0.92) translate3d(-4px, 2px, 0);
+    opacity: 0.58;
+  }
+  50% {
+    transform: scale(1.12) translate3d(8px, -4px, 0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.03) translate3d(2px, 3px, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes aura-ember-flow {
+  0% {
+    transform: scale(0.94) translate3d(4px, -2px, 0);
+    opacity: 0.52;
+  }
+  50% {
+    transform: scale(1.14) translate3d(-8px, 4px, 0);
+    opacity: 0.84;
+  }
+  100% {
+    transform: scale(1.0) translate3d(0px, -3px, 0);
+    opacity: 0.64;
+  }
+}
+
+@keyframes beru-particle-drift {
+  0% {
+    transform: translate3d(0, 8px, 0) scale(0.75);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(10px, -26px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.beru-hero-particle {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: beru-particle-drift 5.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beru-aura::before,
+  .beru-aura::after,
+  .beru-hero-particle {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   ENTERPRISE AI DASHBOARD CSS OVERRIDES
+   ============================================================ */
+
+/* 1. Keep top-left sidebar navigation visible; explicitly hide only Voice Studio and Voice History */
+.beru-sidebar-nav {
+  display: block;
+}
+
+.beru-sidebar-nav [data-nav-id="voice"],
+.beru-sidebar-nav [data-nav-id="voice-history"],
+[data-nav-id="voice"],
+[data-nav-id="voice-history"],
+[data-cmd-id="nav-voice"],
+[data-cmd-id="nav-voice-history"] {
+  display: none !important;
+}
+
+/* 2. Hide typing bar bottom toggle strip */
+.beru-typing-bar-toggle {
+  display: none !important;
+}
+
+/* 4. Remove horizontal & bottom scrollbars in chat viewport */
+.beru-chat-scroller {
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.beru-chat-scroller::-webkit-scrollbar,
+.beru-chat-scroller::-webkit-scrollbar:horizontal,
+.beru-chat-scroller::-webkit-scrollbar-track,
+.beru-chat-scroller::-webkit-scrollbar-thumb {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+/* Official Google Sign-In Button (.gsi-material-button) */
+.gsi-material-button {
+  user-select: none;
+  -webkit-user-select: none;
+  appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #747775;
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  font-family: 'DM Sans', Roboto, arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  height: 38px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 14px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.gsi-material-button:hover {
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
+  background-color: #f8f9fa;
+}
+.gsi-material-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.gsi-material-button .gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gsi-material-button .gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  min-width: 18px;
+}
+
+
+

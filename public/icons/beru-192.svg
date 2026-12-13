@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <radialGradient id="spaceBg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#0a0714"/>
+      <stop offset="70%" stop-color="#040307"/>
+      <stop offset="100%" stop-color="#010103"/>
+    </radialGradient>
+    <linearGradient id="neonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="purpleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur1"/>
+      <feGaussianBlur stdDeviation="8" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#spaceBg)"/>
+  
+  <!-- Subtle stars -->
+  <circle cx="34" cy="42" r="0.75" fill="#e9d5ff" opacity="0.6"/>
+  <circle cx="152" cy="38" r="0.85" fill="#e9d5ff" opacity="0.7"/>
+  <circle cx="160" cy="115" r="0.6" fill="#c084fc" opacity="0.5"/>
+  <circle cx="28" cy="120" r="0.7" fill="#c084fc" opacity="0.6"/>
+  <circle cx="145" cy="132" r="0.8" fill="#e9d5ff" opacity="0.65"/>
+  <circle cx="50" cy="155" r="0.7" fill="#e9d5ff" opacity="0.5"/>
+
+  <!-- Accretion disk ripples -->
+  <circle cx="96" cy="96" r="66" fill="none" stroke="#581c87" stroke-width="0.8" opacity="0.25"/>
+  <circle cx="96" cy="96" r="61" fill="none" stroke="#7e22ce" stroke-width="1.0" opacity="0.32"/>
+  <circle cx="96" cy="96" r="56" fill="none" stroke="#9333ea" stroke-width="1.2" opacity="0.45"/>
+  <circle cx="96" cy="96" r="52" fill="none" stroke="#a855f7" stroke-width="1.5" opacity="0.55"/>
+
+  <!-- Glowing Event Horizon Ring -->
+  <circle cx="96" cy="96" r="45" fill="none" stroke="url(#neonGlow)" stroke-width="3" filter="url(#purpleGlow)"/>
+  <!-- Sharp core line -->
+  <circle cx="96" cy="96" r="45" fill="none" stroke="#f3e8ff" stroke-width="1.4" opacity="0.95"/>
+  <!-- Asymmetric bright arc on left -->
+  <path d="M 64.2 64.2 A 45 45 0 0 0 64.2 127.8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Pitch black singularity core -->
+  <circle cx="96" cy="96" r="43.5" fill="#000000"/>
+</svg>

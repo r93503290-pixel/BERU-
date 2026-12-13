@@ -1,0 +1,6 @@
+{
+  "name": "Beru AI",
+  "description": "Encrypted multi-provider AI workspace with streaming chat, tool-using agent, voice studio, code studio, deep research, translation, image studio, and scheduled automations.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
