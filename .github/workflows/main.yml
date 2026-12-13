@@ -2,7 +2,6 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
-
   push:
     branches: [ main ]
 
@@ -27,6 +26,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: latest
 
       - name: Install dependencies and sync Capacitor
         run: |
@@ -44,3 +45,4 @@ jobs:
         with:
           name: beru-ai-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
